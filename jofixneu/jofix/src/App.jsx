@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { makeClient } from './supabase'
 
-const APP_VERSION = '1.1'
+const APP_VERSION = '1.3'
 const BGS = ['#e0f2fe', '#fde68a', '#fecaca', '#bbf7d0', '#e9d5ff', '#fbcfe8', '#fed7aa', '#cbd5e1']
 const EMOJIS = ['🦌', '🐻', '🦊', '🐼', '🐸', '🦁', '🐯', '🐨', '🐙', '🦄', '🎅', '🤶', '⛄', '🐧', '🦉', '🐶']
 const STATUS = [
@@ -87,9 +87,11 @@ async function notify(title, body) {
 function Intro({ done }) {
   useEffect(() => { const t = setTimeout(done, 2800); return () => clearTimeout(t) }, [])
   return (
-    <div className="intro fixed inset-0 z-50 bg-night flex items-center justify-center">
-      <div className="intro-line" />
-      <div className="intro-text">Jofix App</div>
+    <div className="intro fixed z-50 bg-night" style={{ inset: '0 0 -160px 0' }}>
+      <div className="absolute inset-x-0 top-0 flex items-center justify-center" style={{ height: 'var(--app-h, calc(100% - 160px))' }}>
+        <div className="intro-line" />
+        <div className="intro-text">Jofix App</div>
+      </div>
     </div>
   )
 }
@@ -461,5 +463,5 @@ export default function App() {
       </nav>
     </div>
   )
-  return <div className="max-w-md mx-auto h-full relative overflow-hidden">{intro && <Intro done={() => setIntro(false)} />}{body}</div>
+  return <div className="max-w-md mx-auto h-full relative overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top)' }}>{intro && <Intro done={() => setIntro(false)} />}{body}</div>
 }
